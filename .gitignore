@@ -1,0 +1,7 @@
+# Bỏ qua thư mục chứa các thư viện
+node_modules
+
+# Bỏ qua file chứa các biến môi trường và chìa khóa
+.env
+serviceAccountKey.json
+logs/

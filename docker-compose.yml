@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  raovat-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: raovat-api-container
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env
+    restart: always
+
+  raovat-web:
+    build:
+      context: ../raovat-web
+      dockerfile: Dockerfile
+    container_name: raovat-web-container
+    ports:
+      - "80:80"
+    depends_on:
+      - raovat-api
+    restart: always
